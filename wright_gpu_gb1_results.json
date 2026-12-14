@@ -1,19 +1,20 @@
 {
   "dataset": "Wu et al. (2016 eLife) GB1 4-Site Combinatorial Protein Fitness Landscape",
+  "precision": "fp64",
   "n_genotypes": 160000, "n_edges": 12160000, "n_local_peaks": 31, "n_peaks_ge_wt": 15, "n_top_basin_ge7": 7,
   "wt_fit": 1.0000, "global_peak": "FWAA", "global_peak_fit": 8.7620,
   "ne_sweep": [
-    {"Ne": 1.5, "strict_uphill": false, "wt_p_top_basin": 0.09819, "wt_expected_fit": 5.7419, "func_mean_p_top_basin": 0.66387, "func_mean_expected_fit": 7.1417, "gpu_sec": 0.5202},
+    {"Ne": 1.5, "strict_uphill": false, "wt_p_top_basin": 0.09819, "wt_expected_fit": 5.7419, "func_mean_p_top_basin": 0.66387, "func_mean_expected_fit": 7.1417, "gpu_sec": 0.4835},
     {"Ne": 2.5, "strict_uphill": false, "wt_p_top_basin": 0.08743, "wt_expected_fit": 5.7123, "func_mean_p_top_basin": 0.67168, "func_mean_expected_fit": 7.1702, "gpu_sec": 0.4536},
-    {"Ne": 4.0, "strict_uphill": false, "wt_p_top_basin": 0.08051, "wt_expected_fit": 5.6930, "func_mean_p_top_basin": 0.67894, "func_mean_expected_fit": 7.1968, "gpu_sec": 0.4572},
-    {"Ne": 6.0, "strict_uphill": false, "wt_p_top_basin": 0.07664, "wt_expected_fit": 5.6815, "func_mean_p_top_basin": 0.68415, "func_mean_expected_fit": 7.2166, "gpu_sec": 0.4577},
-    {"Ne": 10.0, "strict_uphill": false, "wt_p_top_basin": 0.07357, "wt_expected_fit": 5.6708, "func_mean_p_top_basin": 0.68842, "func_mean_expected_fit": 7.2339, "gpu_sec": 0.4649},
-    {"Ne": 15.0, "strict_uphill": false, "wt_p_top_basin": 0.07192, "wt_expected_fit": 5.6639, "func_mean_p_top_basin": 0.69009, "func_mean_expected_fit": 7.2413, "gpu_sec": 0.4684},
-    {"Ne": 25.0, "strict_uphill": false, "wt_p_top_basin": 0.07040, "wt_expected_fit": 5.6568, "func_mean_p_top_basin": 0.69067, "func_mean_expected_fit": 7.2446, "gpu_sec": 0.4765},
-    {"Ne": 50.0, "strict_uphill": false, "wt_p_top_basin": 0.06911, "wt_expected_fit": 5.6500, "func_mean_p_top_basin": 0.69017, "func_mean_expected_fit": 7.2441, "gpu_sec": 0.4794},
-    {"Ne": 150.0, "strict_uphill": false, "wt_p_top_basin": 0.06829, "wt_expected_fit": 5.6441, "func_mean_p_top_basin": 0.68951, "func_mean_expected_fit": 7.2427, "gpu_sec": 0.4988},
-    {"Ne": 1000.0, "strict_uphill": false, "wt_p_top_basin": 0.06827, "wt_expected_fit": 5.6428, "func_mean_p_top_basin": 0.68940, "func_mean_expected_fit": 7.2425, "gpu_sec": 0.4932},
-    {"Ne": -1.0, "strict_uphill": true, "wt_p_top_basin": 0.04384, "wt_expected_fit": 5.5770, "func_mean_p_top_basin": 0.69174, "func_mean_expected_fit": 7.2566, "gpu_sec": 0.1425}
+    {"Ne": 4.0, "strict_uphill": false, "wt_p_top_basin": 0.08051, "wt_expected_fit": 5.6930, "func_mean_p_top_basin": 0.67894, "func_mean_expected_fit": 7.1968, "gpu_sec": 0.4555},
+    {"Ne": 6.0, "strict_uphill": false, "wt_p_top_basin": 0.07664, "wt_expected_fit": 5.6815, "func_mean_p_top_basin": 0.68415, "func_mean_expected_fit": 7.2166, "gpu_sec": 0.4565},
+    {"Ne": 10.0, "strict_uphill": false, "wt_p_top_basin": 0.07357, "wt_expected_fit": 5.6708, "func_mean_p_top_basin": 0.68842, "func_mean_expected_fit": 7.2339, "gpu_sec": 0.4617},
+    {"Ne": 15.0, "strict_uphill": false, "wt_p_top_basin": 0.07192, "wt_expected_fit": 5.6639, "func_mean_p_top_basin": 0.69009, "func_mean_expected_fit": 7.2413, "gpu_sec": 0.4664},
+    {"Ne": 25.0, "strict_uphill": false, "wt_p_top_basin": 0.07040, "wt_expected_fit": 5.6568, "func_mean_p_top_basin": 0.69067, "func_mean_expected_fit": 7.2446, "gpu_sec": 0.4701},
+    {"Ne": 50.0, "strict_uphill": false, "wt_p_top_basin": 0.06911, "wt_expected_fit": 5.6500, "func_mean_p_top_basin": 0.69017, "func_mean_expected_fit": 7.2441, "gpu_sec": 0.4727},
+    {"Ne": 150.0, "strict_uphill": false, "wt_p_top_basin": 0.06829, "wt_expected_fit": 5.6441, "func_mean_p_top_basin": 0.68951, "func_mean_expected_fit": 7.2427, "gpu_sec": 0.4932},
+    {"Ne": 1000.0, "strict_uphill": false, "wt_p_top_basin": 0.06827, "wt_expected_fit": 5.6428, "func_mean_p_top_basin": 0.68940, "func_mean_expected_fit": 7.2425, "gpu_sec": 0.4920},
+    {"Ne": -1.0, "strict_uphill": true, "wt_p_top_basin": 0.04384, "wt_expected_fit": 5.5770, "func_mean_p_top_basin": 0.69174, "func_mean_expected_fit": 7.2566, "gpu_sec": 0.1422}
   ],
-  "perf": {"total_gpu_sec": 4.9125, "edge_transitions_per_sec_B": 1.36, "gpu_ms_per_step": 8.932, "cpu_1t_ms_per_step": 422.98, "speedup_1t": 47.4, "cpu_8t_ms_per_step": 88.43, "speedup_8t": 9.9, "fp64_max_abs_diff": 1.110e-16}
+  "perf": {"total_gpu_sec": 4.8474, "edge_transitions_per_sec_B": 1.38, "gpu_ms_per_step": 8.813, "cpu_1t_ms_per_step": 441.86, "speedup_1t": 50.1, "cpu_8t_ms_per_step": 115.37, "speedup_8t": 13.1, "fp64_max_abs_diff": 1.110e-16}
 }

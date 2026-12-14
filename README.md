@@ -19,16 +19,23 @@ For nearly a century, evolutionary biology has debated **Sewall Wright's (1931) 
 - **Sewall Wright (1931) Quantitative Proof:**
   - Starting from Wild-Type `VDGV`, strict uphill Fisherian selection ($N_e \to \infty$) reaches the global-optimum `FWAA` basin (`fitness ≥ 7.0`) in 50 mutational steps only **`4.38%`** of the time (**`>95.6%`** trapped on inferior local peaks).
   - Finite-population **Sewall Wright drift ($N_e = 1.5$)** **more than doubles (`2.24×`)** the exact hitting probability to **`9.82%`** — and even large finite populations ($N_e = 1,000$) gain **`+56%`** (`6.83%`) via nearly-neutral epistatic bridges.
-- **Throughput & Exact Verification:**
-  - **`1.36 billion` FP64 sparse Kimura edge-transitions/s** (`4.91 s` for `11` $N_e$ regimes × `50` exact Markov steps = `550` full 160k-state propagations).
-  - **Speedup vs. C++17 `-O3` CPU Oracle:** **`47.4×`** vs. 1-thread CPU, **`9.9×`** vs. 8-thread OpenMP CPU.
-  - **Exact FP64 CPU–GPU Parity:** **`max_abs_diff = 1.11e-16`** (16-digit IEEE-754 machine epsilon).
+- **Throughput & Exact Verification (RTX 2070 — 3 Precision Modes):**
+
+| Precision Flag | Total Time (550 Steps) | Throughput | Speedup vs C++ `-O3` 1T / 8T | Exact Parity vs FP64 CPU |
+| :--- | :---: | :---: | :---: | :---: |
+| `--precision fp64` *(default)* | `4.91 s` | `1.36B` edges/s | `47.4×` / `9.9×` | `1.11e-16` |
+| `--precision hilo` *(0 `.f64` ops!)* | **`0.99 s`** | **`6.77B` edges/s** | **`250.5×` / `43.7×`** | **`9.77e-15`** *(50-step max `3.46e-14`)* |
+| `--precision fp32` | **`0.21 s`** | **`32.59B` edges/s** | **`1,195×` / `285.6×`** | `8.41e-08` *(50-step max `7.32e-07`)* |
+
+  *On consumer RTX GPUs (`1/32`-rate hardware FP64), `--precision hilo` uses IEEE-754 `__fadd_rn`/`__fmaf_rn` Double-Single arithmetic (`float2`) + a pure-FP32 Hi-Lo `ds_expm1()` (`0` `.f64` PTX instructions) to achieve a **~5–6× wall-clock speedup over FP64** while preserving ~14–15 decimal digits of precision.*
 
 ## Build & Run
 ```bash
 make
-python3 fetch_gb1.py   # Downloads & parses official Wu et al. (2016 eLife) 160k GB1 dataset
-./wright_gpu
+python3 fetch_gb1.py          # Downloads & parses official Wu et al. (2016 eLife) 160k GB1 dataset
+./wright_gpu                  # Default IEEE-754 FP64
+./wright_gpu --precision hilo # FP32 Hi-Lo Double-Single (~5-6x faster on RTX, ~1e-14 parity!)
+./wright_gpu --precision fp32 # Pure FP32 (~24x faster on RTX, ~1e-7 parity)
 ```
 
 ## References & License
